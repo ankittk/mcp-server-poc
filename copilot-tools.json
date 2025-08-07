@@ -1,0 +1,119 @@
+{
+    "tools": [
+        {
+            "name": "mcp_file_operations",
+            "description": "Perform file operations like read, write, list, and search files and directories",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "operation": {
+                        "type": "string",
+                        "enum": ["read", "write", "list", "search", "delete"],
+                        "description": "The file operation to perform"
+                    },
+                    "path": {
+                        "type": "string",
+                        "description": "File or directory path"
+                    },
+                    "content": {
+                        "type": "string",
+                        "description": "Content to write (for write operation)"
+                    },
+                    "pattern": {
+                        "type": "string",
+                        "description": "Search pattern (for search operation)"
+                    }
+                },
+                "required": ["operation"]
+            }
+        },
+        {
+            "name": "mcp_code_analysis",
+            "description": "Analyze code files for quality, issues, and suggestions",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "file_path": {
+                        "type": "string",
+                        "description": "Path to the file to analyze"
+                    },
+                    "language": {
+                        "type": "string",
+                        "description": "Programming language"
+                    },
+                    "analysis_type": {
+                        "type": "string",
+                        "enum": ["quality", "security", "performance", "style"],
+                        "description": "Type of analysis to perform"
+                    }
+                },
+                "required": ["file_path"]
+            }
+        },
+        {
+            "name": "mcp_git_operations",
+            "description": "Perform Git operations like status, commit, push, pull, log, and diff",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "operation": {
+                        "type": "string",
+                        "enum": ["status", "commit", "push", "pull", "log", "diff"],
+                        "description": "Git operation to perform"
+                    },
+                    "message": {
+                        "type": "string",
+                        "description": "Commit message (for commit operation)"
+                    },
+                    "files": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "description": "Files to include in operation"
+                    }
+                },
+                "required": ["operation"]
+            }
+        },
+        {
+            "name": "mcp_system_info",
+            "description": "Get system information like CPU, memory, disk usage, and network status",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "info_type": {
+                        "type": "string",
+                        "enum": ["cpu", "memory", "disk", "network", "all"],
+                        "description": "Type of system information to retrieve"
+                    }
+                },
+                "required": ["info_type"]
+            }
+        },
+        {
+            "name": "mcp_web_search",
+            "description": "Search the web for information using various search engines",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "Search query"
+                    },
+                    "max_results": {
+                        "type": "integer",
+                        "description": "Maximum number of results to return",
+                        "default": 5
+                    }
+                },
+                "required": ["query"]
+            }
+        }
+    ],
+    "server": {
+        "command": "python3",
+        "args": ["${workspaceFolder}/mcp_server.py"],
+        "env": {
+            "PYTHONPATH": "${workspaceFolder}"
+        }
+    }
+}
